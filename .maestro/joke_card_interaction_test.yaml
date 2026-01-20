@@ -1,0 +1,36 @@
+appId: com.example.sample
+---
+# 🃏 Espri Kartı Etkileşim Testi
+# Bu test, espri kartlarıyla etkileşimi test eder
+
+- launchApp
+
+# Ana ekranı bekle
+- assertVisible:
+    text: "🎭 Espri Uygulaması"
+    timeout: 10000
+
+# İlk karta tıkla ve punchline'ı aç
+- tapOn: "👆 Cevabı görmek için tıkla"
+- waitForAnimationToEnd
+
+# Punchline açıldığını doğrula
+- assertNotVisible: "👆 Cevabı görmek için tıkla"
+
+# Tekrar tıkla ve kapat
+- tapOn:
+    index: 0
+- waitForAnimationToEnd
+
+# İpucunun tekrar göründüğünü doğrula
+- assertVisible: "👆 Cevabı görmek için tıkla"
+
+# Birden fazla kartı test et
+- scroll
+- tapOn:
+    text: "👆 Cevabı görmek için tıkla"
+    index: 1
+    optional: true
+- waitForAnimationToEnd
+
+# Test başarılı! ✅

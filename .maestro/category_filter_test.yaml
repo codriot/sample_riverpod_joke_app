@@ -1,0 +1,34 @@
+appId: com.example.sample
+---
+# 🎯 Kategori Filtreleme Testi
+# Bu test, kategori filtreleme özelliğini detaylı test eder
+
+- launchApp
+
+# Ana ekranı bekle
+- assertVisible:
+    text: "🎭 Espri Uygulaması"
+    timeout: 10000
+
+# Tüm kategorileri test et
+- tapOn: "Tümü"
+- waitForAnimationToEnd
+- assertVisible: "🎭 Espri Uygulaması"
+
+- tapOn: "Genel"
+- waitForAnimationToEnd
+- assertVisible: "🎭 Espri Uygulaması"
+
+- tapOn: "Programlama"
+- waitForAnimationToEnd
+- assertVisible: "🎭 Espri Uygulaması"
+
+- tapOn: "Bilim"
+- waitForAnimationToEnd
+- assertVisible: "🎭 Espri Uygulaması"
+
+# Tekrar "Tümü" kategorisine dön
+- tapOn: "Tümü"
+- waitForAnimationToEnd
+
+# Test başarılı! ✅

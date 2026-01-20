@@ -1,0 +1,87 @@
+appId: com.example.sample
+---
+# 🎭 Espri Uygulaması - Ana Akış Testi
+# Bu test, uygulamanın temel kullanıcı akışını test eder:
+# Splash Screen -> Ana Ekran -> Espri Detayı -> Kategori Filtreleme
+
+- launchApp
+
+# 1. Splash Screen Kontrolü
+- assertVisible: "🎭"
+
+# 2. Ana ekranın yüklenmesini bekle (Splash 3 saniye sürüyor)
+- extendedWaitUntil:
+    visible: "🎭 Espri Uygulaması"
+    timeout: 15000
+
+# 3. Espri kartlarının yüklenmesini bekle (shimmer animasyonu bitene kadar)
+- evalScript: |
+    maestro.waitFor(5000)
+
+# 4. Espri kartı kontrolü ve etkileşim (İlk karta tıkla)
+- tapOn:
+    text: ".*Cevabı görmek.*"
+    index: 0
+
+# 5. Bekle ve devam et
+- evalScript: |
+    maestro.waitFor(2000)
+
+# 6. Kategori filtreleme testi (Garantili Metinler)
+# Not: Literal text kullanarak çentik çakışmasını önlüyoruz.
+
+# 1. Kategori
+- tapOn: "Tümü"
+- evalScript: |
+    maestro.waitFor(2000)
+
+# 2. Kategori (API'den gelen yaygın kategoriler)
+- tapOn:
+    text: ".+"
+    index: 1
+    optional: true
+- evalScript: |
+    maestro.waitFor(2000)
+
+# 3. Kategori
+- tapOn:
+    text: ".+"
+    index: 2
+    optional: true
+- evalScript: |
+    maestro.waitFor(2000)
+
+# Tekrar Tümü'ne dön
+- tapOn: "Tümü"
+- evalScript: |
+    maestro.waitFor(1000)
+
+# 7. Sayfayı yenile (Pull-to-refresh)
+- swipe:
+    start: 50%, 20%
+    end: 50%, 80%
+    duration: 500
+- evalScript: |
+    maestro.waitFor(2000)
+
+# 8. Scroll testi - Aşağı kaydır
+- scroll
+
+# 9. Yukarı kaydır
+- scroll
+
+# 10. Pull-to-refresh testi
+- swipe:
+    start: 50%, 30%
+    end: 50%, 80%
+    duration: 500
+- evalScript: |
+    maestro.waitFor(2000)
+
+# 11. Dev butonuna tıkla
+- tapOn: "Dev"
+- evalScript: |
+    maestro.waitFor(2000)
+
+
+# Test başarılı! ✅

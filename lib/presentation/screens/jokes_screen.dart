@@ -72,16 +72,21 @@ class _JokesScreenState extends ConsumerState<JokesScreen> {
 
                         return Padding(
                           padding: const EdgeInsets.only(right: 8),
-                          child: FilterChip(
-                            label: Text(category),
-                            selected: isSelected,
-                            onSelected: (selected) {
-                              if (category == 'Tümü') {
-                                ref.read(selectedCategoryProvider.notifier).state = null;
-                              } else {
-                                ref.read(selectedCategoryProvider.notifier).state = category;
-                              }
-                            },
+                          child: Semantics(
+                            label: 'category_$category',
+                            container: true,
+                            child: FilterChip(
+                              key: ValueKey('filter_chip_$index'),
+                              label: Text(category),
+                              selected: isSelected,
+                              onSelected: (selected) {
+                                if (category == 'Tümü') {
+                                  ref.read(selectedCategoryProvider.notifier).state = null;
+                                } else {
+                                  ref.read(selectedCategoryProvider.notifier).state = category;
+                                }
+                              },
+                            ),
                           ),
                         );
                       },
