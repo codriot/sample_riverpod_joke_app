@@ -4,10 +4,27 @@ appId: com.example.sample
 # Bu test, uygulamanın temel kullanıcı akışını test eder:
 # Splash Screen -> Ana Ekran -> Espri Detayı -> Kategori Filtreleme
 
-- launchApp
+- launchApp:
+    permissions:
+      contacts: unset
+      all: unset
 
 # 1. Splash Screen Kontrolü
 - assertVisible: "🎭"
+
+# 1.1 Permission Handling (Manual)
+# Permission dialog appears when JokesScreen (Home) loads after Splash
+- evalScript: |
+    maestro.waitFor(3000) # Wait for Splash -> Home transition
+
+- runFlow:
+    when:
+      visible: ".*(Allow|izin| konum|location|rehber|contacts).*"
+    commands:
+      - tapOn:
+          text: ".*(Allow While Using|Uygulamayı|Allow|İzin Ver|OK|Tamam).*"
+          optional: true
+          index: 0
 
 # 2. Ana ekranın yüklenmesini bekle (Splash 3 saniye sürüyor)
 - extendedWaitUntil:
@@ -37,16 +54,14 @@ appId: com.example.sample
 
 # 2. Kategori (API'den gelen yaygın kategoriler)
 - tapOn:
-    text: ".+"
-    index: 1
+    id: "category_1"
     optional: true
 - evalScript: |
     maestro.waitFor(2000)
 
 # 3. Kategori
 - tapOn:
-    text: ".+"
-    index: 2
+    id: "category_2"
     optional: true
 - evalScript: |
     maestro.waitFor(2000)
@@ -58,7 +73,7 @@ appId: com.example.sample
 
 # 7. Sayfayı yenile (Pull-to-refresh)
 - swipe:
-    start: 50%, 20%
+    start: 50%, 10%
     end: 50%, 80%
     duration: 500
 - evalScript: |

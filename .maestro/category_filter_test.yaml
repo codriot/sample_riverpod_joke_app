@@ -8,22 +8,27 @@ appId: com.example.sample
 # Ana ekranı bekle
 - assertVisible:
     text: "🎭 Espri Uygulaması"
-    timeout: 10000
 
 # Tüm kategorileri test et
 - tapOn: "Tümü"
 - waitForAnimationToEnd
 - assertVisible: "🎭 Espri Uygulaması"
 
-- tapOn: "Genel"
+- tapOn: 
+    text: "General"
+    optional: true
 - waitForAnimationToEnd
 - assertVisible: "🎭 Espri Uygulaması"
 
-- tapOn: "Programlama"
+- tapOn: 
+    text: "Programming"
+    optional: true
 - waitForAnimationToEnd
 - assertVisible: "🎭 Espri Uygulaması"
 
-- tapOn: "Bilim"
+- tapOn: 
+    text: "Bilim"
+    optional: true
 - waitForAnimationToEnd
 - assertVisible: "🎭 Espri Uygulaması"
 

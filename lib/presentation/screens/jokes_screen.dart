@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:lottie/lottie.dart';
 import 'package:custom_refresh_indicator/custom_refresh_indicator.dart';
 import '../../core/errors/failures.dart';
@@ -17,6 +19,18 @@ class JokesScreen extends ConsumerStatefulWidget {
 }
 
 class _JokesScreenState extends ConsumerState<JokesScreen> {
+  @override
+  void initState() {
+    super.initState();
+    _requestPermissions();
+  }
+
+  Future<void> _requestPermissions() async {
+    // İnternet izni iOS'te manuel istenmez ama Konum izni istenir.
+    // Kullanıcı deneyimi için açılışta soruyoruz.
+    await Permission.camera.request();
+  }
+
   Future<void> _handleRefresh() async {
     ref.invalidate(filteredJokesProvider);
     ref.invalidate(categoriesProvider);
@@ -47,6 +61,40 @@ class _JokesScreenState extends ConsumerState<JokesScreen> {
       appBar: AppBar(
         title: const Text('🎭 Espri Uygulaması'),
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.camera_alt),
+            tooltip: 'Kamera İzni',
+            onPressed: () async {
+              PermissionStatus status = await Permission.camera.status;
+
+              if (status.isGranted) {
+                if (context.mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Kamera izni var 📸')));
+                }
+              } else {
+                // İzin yok, isteyelim
+                print('Kamera izni isteniyor...');
+                status = await Permission.camera.request();
+
+                if (status.isGranted) {
+                  if (context.mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Kamera izni verildi 📸')));
+                  }
+                } else if (status.isPermanentlyDenied || status.isDenied) {
+                  if (context.mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: const Text('Kamera izni gerekli. Ayarlardan açabilirsiniz.'),
+                        action: SnackBarAction(label: 'Ayarlar', onPressed: () => openAppSettings()),
+                      ),
+                    );
+                  }
+                }
+              }
+            },
+          ),
+        ],
       ),
       body: Column(
         children: [
@@ -73,7 +121,8 @@ class _JokesScreenState extends ConsumerState<JokesScreen> {
                         return Padding(
                           padding: const EdgeInsets.only(right: 8),
                           child: Semantics(
-                            label: 'category_$category',
+                            label: 'category_$index',
+                            identifier: 'category_$index',
                             container: true,
                             child: FilterChip(
                               key: ValueKey('filter_chip_$index'),

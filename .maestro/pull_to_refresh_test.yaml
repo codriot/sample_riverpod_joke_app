@@ -3,19 +3,21 @@ appId: com.example.sample
 # 🔄 Pull-to-Refresh Testi
 # Bu test, yenileme (refresh) özelliğini test eder
 
-- launchApp
+- launchApp:
+    permissions:
+      location: allowed
+      all: allowed
 
 # Ana ekranı bekle
 - assertVisible:
     text: "🎭 Espri Uygulaması"
-    timeout: 10000
+    # timeout: 10000
 
 # Pull-to-refresh yap
 - swipe:
-    direction: DOWN
-    duration: 500
-    startPoint: "50%,20%"
-    endPoint: "50%,80%"
+    start: 50%, 30%
+    end: 50%, 80%
+    duration: 1000
 
 # Animasyonun bitmesini bekle
 - waitForAnimationToEnd
@@ -28,10 +30,9 @@ appId: com.example.sample
     times: 2
     commands:
       - swipe:
-          direction: DOWN
+          start: 50%, 30%
+          end: 50%, 80%
           duration: 500
-          startPoint: "50%,20%"
-          endPoint: "50%,80%"
       - waitForAnimationToEnd
       - assertVisible: "🎭 Espri Uygulaması"
 
